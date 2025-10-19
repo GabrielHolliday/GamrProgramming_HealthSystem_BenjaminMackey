@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Scripts\\GamrProgramming_HealthSystem_BenjaminMackey\\",
+  "WorkspaceRootPath": "E:\\UnityStuff\\GamrProgramming_HealthSystem_BenjaminMackey\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DF627624-91A5-4481-8C91-D625F868E250}|GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey.csproj|c:\\scripts\\gamrprogramming_healthsystem_benjaminmackey\\gamrprogramming_healthsystem_benjaminmackey\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{DF627624-91A5-4481-8C91-D625F868E250}|GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey.csproj|e:\\unitystuff\\gamrprogramming_healthsystem_benjaminmackey\\gamrprogramming_healthsystem_benjaminmackey\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DF627624-91A5-4481-8C91-D625F868E250}|GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey.csproj|solutionrelative:gamrprogramming_healthsystem_benjaminmackey\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -20,11 +20,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Scripts\\GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
+              "DocumentMoniker": "E:\\UnityStuff\\GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
               "RelativeDocumentMoniker": "GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
-              "ToolTip": "C:\\Scripts\\GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
+              "ToolTip": "E:\\UnityStuff\\GamrProgramming_HealthSystem_BenjaminMackey\\GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
               "RelativeToolTip": "GamrProgramming_HealthSystem_BenjaminMackey\\Program.cs",
-              "ViewState": "AgIAABMBAAAAAAAAAAAuwCQBAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAOoAAAAAAAAAAAAAwPcAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-06T12:48:38.642Z",
               "EditorCaption": ""

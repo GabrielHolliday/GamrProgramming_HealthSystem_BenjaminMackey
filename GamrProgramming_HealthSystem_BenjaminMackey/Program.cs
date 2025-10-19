@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
+using System.Threading;
 
 namespace GamrProgramming_HealthSystem_BenjaminMackey
 {
@@ -17,7 +18,7 @@ namespace GamrProgramming_HealthSystem_BenjaminMackey
         static int lives;
 
         static int xp;
-        static int level;
+        static int level = 1;
 
         //local supporting stuff
         static string[] healthStatuses = { "Imminent Danger", "Badly Hurt", "Hurt", "Heathy", "Perfect Health" };
@@ -234,8 +235,14 @@ namespace GamrProgramming_HealthSystem_BenjaminMackey
 
         static void Revive()
         {
+            Console.WriteLine("New Game");
             health = 100;
             shield = 100;
+            lives -= 1;
+            if(lives == 0)
+            {
+                ResetGame();
+            }
         }
         static void TakeDamage(int damage)
         {
@@ -245,21 +252,31 @@ namespace GamrProgramming_HealthSystem_BenjaminMackey
             shield -= shieldDamage;
             remainingDamageToTake -= Clamp(shieldDamage, int.MaxValue, 0);
             //health
-            health -= remainingDamageToTake;
+            health -= Clamp(remainingDamageToTake, health, 0);
+           
+
             healthStatus = GetHealthStatus();
         }
 
         static void RegenerateShield(int toRegen)
         {
-            health += Clamp(toRegen, 0, 100 - health);
+            shield = Clamp(shield + Clamp(toRegen, 100, 0), 100, 0);
+            healthStatus = GetHealthStatus();
         }
 
         static void Heal(int toHeal)
         {
-            health += Clamp(toHeal, 0, 100 - health);
+            if(toHeal < 0)
+            {
+                Console.WriteLine("You cant heal a negative value!");
+                return;
+            }
+            health = Clamp(health + toHeal, 100, 0);
+            healthStatus = GetHealthStatus();
         }
         static  void ShowHUD()
         {
+            healthStatus = GetHealthStatus();
             Console.Write("Your Stats are: \nLives: ");
             Console.ForegroundColor = ConsoleColor.Red;
             Console.Write($"{lives} ");
@@ -278,7 +295,7 @@ namespace GamrProgramming_HealthSystem_BenjaminMackey
             Console.ForegroundColor = ConsoleColor.White;
             Console.Write($" XP until Next Level: ");
             Console.ForegroundColor = ConsoleColor.Cyan;
-            Console.WriteLine(xp);
+            Console.WriteLine($"{((level + 1) * 100 - 100) -xp}");
             Console.ForegroundColor = ConsoleColor.White;
         }
 
@@ -286,14 +303,56 @@ namespace GamrProgramming_HealthSystem_BenjaminMackey
         {
             while (newXp > 0)
             {
-                int takenXp = Clamp(newXp, level * 150, 0);
+                int takenXp = Clamp(newXp, (level + 1) * 100 - 100, 0);
+                if (takenXp >= (level + 1) * 100 - 100)
+                {
+                    level++;
+                    newXp -= takenXp;
+                }
+                else
+                {
+                    xp = takenXp;
+                    break;
+                }
             }
            
         }
+
+   
         static void Main(string[] args)
         {
+           
+            
             UnitTestHealthSystem();
             UnitTestXPSystem();
+            Thread.Sleep(1000);
+            healthStatus = GetHealthStatus();
+            // showcase TakeDamage() modifies health
+            ResetGame();
+            Thread.Sleep(1000);
+            ShowHUD();
+            Thread.Sleep(1000);
+            TakeDamage(50);
+            Thread.Sleep(1000);
+            ShowHUD();
+            Thread.Sleep(1000);
+            TakeDamage(150);
+            Thread.Sleep(1000);
+            ShowHUD();
+            Thread.Sleep(1000);
+            Revive();
+            Thread.Sleep(1000);
+            ShowHUD();
+            Thread.Sleep(1000);
+
+            // showcase TakeDamage() error checks
+            ResetGame();
+            Thread.Sleep(1000);
+            ShowHUD();
+            Thread.Sleep(1000);
+            TakeDamage(-10);
+            Thread.Sleep(1000);
+            ShowHUD();
         }
     }
 }
